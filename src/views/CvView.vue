@@ -141,10 +141,14 @@
             <div>
               <h3 class="cv-job-title">{{ job.title }}</h3>
               <p class="cv-job-company">
-                {{ job.company }} · {{ job.department }}
+                {{ [job.company, job.department].filter(Boolean).join(' · ') }}
               </p>
-              <p class="cv-job-summary">{{ job.summary }}</p>
-              <ul class="cv-chips" aria-label="工作內容">
+              <p v-if="job.summary" class="cv-job-summary">{{ job.summary }}</p>
+              <ul
+                v-if="job.focus?.length"
+                class="cv-chips"
+                aria-label="工作內容"
+              >
                 <li v-for="focus in job.focus" :key="focus" class="cv-chip">
                   {{ focus }}
                 </li>
@@ -488,9 +492,15 @@
                     </p>
                   </div>
                 </div>
-                <p class="cv-p-meta">{{ job.department }}</p>
-                <p class="cv-p-body cv-p-gap">{{ job.summary }}</p>
-                <p class="cv-p-meta">{{ job.focus.join(' / ') }}</p>
+                <p v-if="job.department" class="cv-p-meta">
+                  {{ job.department }}
+                </p>
+                <p v-if="job.summary" class="cv-p-body cv-p-gap">
+                  {{ job.summary }}
+                </p>
+                <p v-if="job.focus?.length" class="cv-p-meta">
+                  {{ job.focus.join(' / ') }}
+                </p>
               </div>
             </div>
           </section>
@@ -655,7 +665,16 @@ const focusAreas = [
   { label: '03 / COMMUNITY', text: '參與 SITCON 組織與學生技術社群。' },
 ]
 
+// department、summary、focus 可省略，沒有值時不顯示
 const workExperience = [
+  {
+    title: 'MIS 工程師',
+    company: '元健大和直販事業股份有限公司',
+    department: '資訊部門',
+    summary: '負責公司內部系統與網路維運、資安防護，以及內部流程自動化。',
+    focus: ['系統與網路維運', '資安與備份', '流程自動化'],
+    periods: [{ start: '2026-11', end: null }],
+  },
   {
     title: '實習工程師',
     company: '瀚霖智動銷售科技有限公司',
@@ -666,14 +685,6 @@ const workExperience = [
       { start: '2025-12', end: '2026-10' },
       { start: '2024-11', end: '2025-06' },
     ],
-  },
-  {
-    title: '前端工程師',
-    company: '網化數位有限公司',
-    department: '前端開發',
-    summary: '參與網站前端功能與介面開發。',
-    focus: ['前端開發'],
-    periods: [{ start: '2023-07', end: '2023-09' }],
   },
 ]
 

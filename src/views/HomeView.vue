@@ -388,19 +388,19 @@ const expTabs = [
 
 const experienceData = [
   {
+    id: 'w0',
+    type: 'work',
+    title: 'MIS 工程師',
+    company: '元健大和直販事業股份有限公司',
+    period: '2026年11月 - 現在',
+  },
+  {
     id: 'w1',
     type: 'work',
     title: '實習工程師',
     company: '瀚霖智動銷售科技有限公司',
     period: '2024年11月 - 2025年6月、2025年12月 - 2026年10月',
     countMonthsInclusively: true,
-  },
-  {
-    id: 'w2',
-    type: 'work',
-    title: '前端工程師',
-    company: '網化數位有限公司',
-    period: '2023年7月 - 2023年9月',
   },
   {
     id: 'e1',

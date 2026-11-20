@@ -59,13 +59,13 @@ describe('HomeView - Role Rotation Property Tests', () => {
 
   it('sums separate employment periods into one total duration', () => {
     const experiences = wrapper.findAll('.timeline-item')
-    const firstExperience = experiences[0]
+    const firstExperience = experiences[1]
 
     expect(firstExperience.find('.timeline-period').text()).toBe(
       '2024年11月 - 2025年6月、2025年12月 - 2026年10月'
     )
     expect(firstExperience.find('.timeline-dur').text()).toBe('· 1年7個月')
-    expect(experiences[1].find('.timeline-dur').text()).toBe('· 2個月')
+    expect(experiences).toHaveLength(2)
   })
 
   it('Property 1: Role rotates to next role after interval', async () => {
