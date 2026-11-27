@@ -327,6 +327,7 @@
               >
                 <span class="cv-list-text">
                   <a
+                    v-if="item.href"
                     :href="item.href"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -334,6 +335,7 @@
                   >
                     <strong>{{ item.name }}</strong>
                   </a>
+                  <strong v-else>{{ item.name }}</strong>
                   <span class="cv-list-role">{{ item.role }}</span>
                 </span>
                 <time class="cv-mono-date">{{ item.year }}</time>
@@ -575,6 +577,7 @@
               >
                 <p class="cv-p-body">
                   <a
+                    v-if="item.href"
                     :href="item.href"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -582,6 +585,7 @@
                   >
                     {{ item.name }}
                   </a>
+                  <span v-else class="cv-p-name">{{ item.name }}</span>
                   <span class="cv-p-role">/ {{ item.role }}</span>
                 </p>
                 <time class="cv-p-time">{{ item.year }}</time>
@@ -809,6 +813,11 @@ const vulnerabilityDisclosures = [
 ]
 
 const leadership = [
+  {
+    name: '2026 FUTUREMODE X SITCON Hackathon',
+    role: 'Staff',
+    year: '2026',
+  },
   {
     name: 'SITCON 學生計算機年會 2026',
     role: '總召',
@@ -1839,6 +1848,7 @@ a {
   gap: 1rem;
 }
 
+.cv-paper .cv-p-name,
 .cv-paper .cv-p-name-link {
   color: #111827;
   font-weight: 700;

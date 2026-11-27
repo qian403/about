@@ -417,6 +417,13 @@ const experienceData = [
     period: '2021年 - 2024年',
   },
   {
+    id: 'c0',
+    type: 'community',
+    title: 'Staff',
+    company: '2026 FUTUREMODE X SITCON Hackathon',
+    period: '2026年',
+  },
+  {
     id: 'c1',
     type: 'community',
     title: '總召',
