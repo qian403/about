@@ -144,6 +144,9 @@
                 {{ [job.company, job.department].filter(Boolean).join(' · ') }}
               </p>
               <p v-if="job.summary" class="cv-job-summary">{{ job.summary }}</p>
+              <ul v-if="job.highlights?.length" class="cv-job-highlights">
+                <li v-for="item in job.highlights" :key="item">{{ item }}</li>
+              </ul>
               <ul
                 v-if="job.focus?.length"
                 class="cv-chips"
@@ -500,6 +503,11 @@
                 <p v-if="job.summary" class="cv-p-body cv-p-gap">
                   {{ job.summary }}
                 </p>
+                <ul v-if="job.highlights?.length" class="cv-p-list">
+                  <li v-for="item in job.highlights" :key="item">
+                    {{ item }}
+                  </li>
+                </ul>
                 <p v-if="job.focus?.length" class="cv-p-meta">
                   {{ job.focus.join(' / ') }}
                 </p>
@@ -669,7 +677,7 @@ const focusAreas = [
   { label: '03 / COMMUNITY', text: '參與 SITCON 組織與學生技術社群。' },
 ]
 
-// department、summary、focus 可省略，沒有值時不顯示
+// department、summary、highlights、focus 可省略，沒有值時不顯示
 const workExperience = [
   {
     title: 'MIS 工程師',
@@ -683,8 +691,20 @@ const workExperience = [
     title: '實習工程師',
     company: '瀚霖智動銷售科技有限公司',
     department: '系統維運與安全部門',
-    summary: '負責系統維運、資訊安全，以及全端開發。',
-    focus: ['系統維運', '資訊安全', '前後端開發'],
+    summary:
+      '維護上線逾 6 年的茶飲品牌點餐與外送系統，負責系統維護、問題排查與新功能開發。',
+    highlights: [
+      '維護累積 6,000+ 會員、40,000+ 筆訂單的點餐系統，在不中斷營業下持續迭代功能。',
+    ],
+    focus: [
+      'PHP',
+      'MySQL',
+      'WebSocket',
+      'LINE Bot / LIFF',
+      'LINE Pay',
+      '綠界金流',
+      'UberEats / Foodpanda',
+    ],
     periods: [
       { start: '2025-12', end: '2026-10' },
       { start: '2024-11', end: '2025-06' },
@@ -740,7 +760,7 @@ const awards = [
 const skillGroups = [
   {
     name: 'Programming',
-    skills: ['Python', 'JavaScript', 'C++', 'C#', 'Go', 'Swift'],
+    skills: ['Python', 'JavaScript', 'C++', 'Go', 'Swift'],
   },
   {
     name: 'Web',
@@ -1326,6 +1346,14 @@ a {
   line-height: 1.75rem;
 }
 
+.cv-job-highlights {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  color: color-mix(in oklab, var(--cv-fg) 72%, transparent);
+  line-height: 1.75rem;
+  list-style: disc;
+}
+
 .cv-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1788,6 +1816,15 @@ a {
   line-height: 1.25rem;
 }
 
+.cv-p-list {
+  margin-top: 0.25rem;
+  padding-left: 1rem;
+  color: #374151;
+  font-size: 0.6875rem;
+  line-height: 1.25rem;
+  list-style: disc;
+}
+
 .cv-p-gap {
   margin-top: 0.375rem;
 }
@@ -1963,7 +2000,7 @@ a {
     -webkit-print-color-adjust: exact;
   }
 
-  .cv-paper :is(p, address, li, dd, time) {
+  .cv-paper :is(p, address, li, dd, time):not(.cv-paper-name) {
     line-height: 4.2mm !important;
   }
 

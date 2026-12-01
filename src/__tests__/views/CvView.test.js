@@ -46,6 +46,9 @@ describe('CvView - work experience', () => {
       '瀚霖智動銷售科技有限公司 · 系統維運與安全部門'
     )
     expect(previous.find('.cv-job-summary').exists()).toBe(true)
-    expect(previous.findAll('.cv-chip')).toHaveLength(3)
+    expect(previous.findAll('.cv-job-highlights li')).toHaveLength(1)
+    expect(previous.findAll('.cv-chip').map(chip => chip.text())).toContain(
+      'PHP'
+    )
   })
 })
