@@ -1,5 +1,5 @@
 <template>
-  <main class="home" role="main">
+  <main ref="homeRef" class="home" role="main">
     <a
       href="#projects"
       class="skip-link"
@@ -14,16 +14,48 @@
       <div class="hero-content">
         <div class="hero-layout">
           <div class="hero-avatar-col">
-            <img
+            <div
               ref="avatarRef"
-              class="hero-avatar"
-              src="/avatar.jpg"
-              alt="HSU CHIA CHIEN"
-              width="400"
-              height="400"
+              class="hero-avatar-wrap"
               :style="{ transform: `rotate(${avatarRotation}deg)` }"
-              @load="updateAvatarExitY"
-            />
+            >
+              <img
+                class="hero-avatar"
+                src="/avatar.jpg"
+                alt="HSU CHIA CHIEN"
+                width="400"
+                height="400"
+                @load="updateAvatarExitY"
+              />
+              <svg
+                class="santa-hat"
+                viewBox="0 0 120 100"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M14 78 C 26 40, 52 10, 86 14 C 100 16, 108 30, 104 46 C 96 40, 86 40, 80 46 C 84 58, 92 68, 100 76 Z"
+                  fill="#d62828"
+                />
+                <path
+                  d="M30 52 C 44 34, 62 24, 80 24"
+                  stroke="#a4161a"
+                  stroke-width="3"
+                  fill="none"
+                  stroke-linecap="round"
+                  opacity="0.5"
+                />
+                <rect
+                  x="6"
+                  y="70"
+                  width="104"
+                  height="22"
+                  rx="11"
+                  fill="#fdfdfd"
+                />
+                <circle cx="104" cy="48" r="11" fill="#fdfdfd" />
+              </svg>
+            </div>
           </div>
           <div class="hero-text-col">
             <p class="hero-sub">Hi, I'm</p>
@@ -314,6 +346,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import NavBar from '../components/NavBar.vue'
+import { useSnowfall } from '../composables/useSnowfall'
 
 // ── Static data (plain const — never reassigned, no reactivity needed) ─────
 
@@ -356,7 +389,8 @@ const projects = [
     id: 'niu-life',
     order: 3,
     name: 'NIU-Life',
-    description: '為宜蘭大學學生打造的非官方 iOS App，整合課表、M 園區與校園服務',
+    description:
+      '為宜蘭大學學生打造的非官方 iOS App，整合課表、M 園區與校園服務',
     details:
       '使用 SwiftUI 開發的校務輔助工具，集中查詢課程、成績、行事曆及圖書館服務。',
     highlights: [
@@ -516,6 +550,11 @@ const showBackToTop = ref(false)
 const expandedProject = ref(null)
 const footerRef = ref(null)
 const footerOverlap = ref(0)
+const homeRef = ref(null)
+useSnowfall(homeRef, {
+  surfaces: '.hero-actions .btn',
+  santaSurface: '.navbar',
+})
 const avatarRef = ref(null)
 const avatarRotation = ref(0)
 const currentTab = ref('work')
@@ -737,21 +776,37 @@ onUnmounted(() => {
   justify-content: center;
 }
 
-.hero-avatar {
+.hero-avatar-wrap {
+  position: relative;
   width: min(340px, 100%);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-avatar {
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   display: block;
-  transform-origin: center center;
-  will-change: transform;
   border: 4px solid rgba(0, 0, 0, 0.14);
   border-radius: 50%;
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
 }
 
+.santa-hat {
+  position: absolute;
+  top: -12%;
+  left: 42.5%;
+  width: 46%;
+  transform: rotate(-10deg);
+  transform-origin: 48% 81%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-avatar {
+  .hero-avatar-wrap {
     transform: none !important;
     will-change: auto;
   }
@@ -1385,7 +1440,7 @@ onUnmounted(() => {
     align-items: center;
   }
 
-  .hero-avatar {
+  .hero-avatar-wrap {
     width: min(150px, 42vw);
   }
 
