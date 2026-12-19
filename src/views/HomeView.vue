@@ -61,7 +61,7 @@
             <p class="hero-sub">Hi, I'm</p>
             <h1 class="hero-name">HSU CHIA CHIEN</h1>
             <p class="hero-role">{{ currentRole }}</p>
-            <p class="hero-tagline">用程式碼解決問題，用社群連結人們</p>
+            <p class="hero-tagline">Network, security and systems in practice.</p>
             <div class="hero-actions">
               <button class="btn" @click="scrollToSection('contact')">
                 聯絡我
@@ -104,14 +104,14 @@
         </div>
         <div class="about-body">
           <p>
-            我是謙，在宜蘭讀資訊工程，也在公司當 MIS
-            工程師，平常負責讓系統、網路和資安都乖乖的，然後在大家喊「網路又斷了」的時候出現。比起把功能做出來，我更在意它能不能穩定地跑很久。
+            我是謙，社群裡大家比較常叫我柴柴。在宜蘭讀資訊工程，也在公司當 MIS
+            工程師，平常負責讓系統、網路和資安都乖乖的，然後在大家喊「網路又斷了」的時候出現。
           </p>
           <p>
             課餘時間，我運營自己的自治系統 AS215934，把 BGP
             從課本搬到真實網路上玩。也喜歡研究系統會從哪裡壞掉，曾在 HITCON
             ZeroDay
-            通報存取控制漏洞，並拿下資訊應用服務創新競賽資安應用組第一名。
+            通報存取控制漏洞，並拿下資訊應用服務創新競賽資安應用組第一名。一路踩過的坑和解法，都記在部落格裡。
           </p>
           <p>
             在 SITCON 從場務一路玩到 2026
