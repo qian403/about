@@ -41,16 +41,13 @@
         <div class="cv-hero-text">
           <p class="cv-eyebrow cv-hero-eyebrow">Network · Security · Systems</p>
           <h1>
-            徐嘉謙
+            HSU CHIA CHIEN
             <span>CHIEN</span>
           </h1>
           <p class="cv-hero-lead">
             在網路、資安與系統維運之間，把複雜問題整理成可靠、可持續維護的實作。
           </p>
-          <p class="cv-hero-intro">
-            資訊工程學生，具備企業系統維運、網路管理、資訊安全與全端開發實務經驗。運營個人自治系統
-            AS215934，持續投入 BGP 路由、可靠系統與資安領域。
-          </p>
+          <p class="cv-hero-intro">{{ intro }}</p>
           <nav class="cv-contact-links" aria-label="聯絡方式">
             <a
               v-for="contact in contacts"
@@ -373,7 +370,7 @@
       <header class="cv-header">
         <div class="cv-header-top">
           <div>
-            <p class="cv-paper-name">徐嘉謙</p>
+            <p class="cv-paper-name">HSU CHIA CHIEN</p>
             <p class="cv-paper-alias">CHIEN</p>
             <p class="cv-paper-role">Network / Security / Systems Engineer</p>
           </div>
@@ -386,10 +383,7 @@
           </address>
         </div>
 
-        <p class="cv-paper-summary">
-          資訊工程學生，具備企業系統維運、網路管理、資訊安全與全端開發實務經驗。運營個人自治系統
-          AS215934，持續投入 BGP 路由、可靠系統與資安領域。
-        </p>
+        <p class="cv-paper-summary">{{ intro }}</p>
       </header>
 
       <div class="cv-columns">
@@ -670,6 +664,9 @@ const sectionLinks = [
   { id: 'web-background-heading', label: '學歷' },
   { id: 'web-community-heading', label: '社群' },
 ]
+
+const intro =
+  '國立宜蘭大學資訊工程系學生，現任 MIS 工程師，負責企業內部系統、網路維運與資安防護；先前維護上線逾 6 年、累積 40,000+ 筆訂單的點餐與外送系統。運營個人自治系統 AS215934 實作 BGP 路由，曾於 HITCON ZeroDay 通報存取控制漏洞，並獲資訊應用服務創新競賽資安應用組第一名。擔任 SITCON 學生計算機年會 2026 總召，持續投入學生技術社群。'
 
 const focusAreas = [
   { label: '01 / NETWORK', text: '運營 AS215934，實作 BGP 路由與網路架構。' },

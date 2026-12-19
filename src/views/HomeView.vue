@@ -89,6 +89,38 @@
       </button>
     </header>
 
+    <!-- About -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-lead">
+          <div class="section-head">
+            <span class="section-label">ABOUT</span>
+            <h2 id="about-title" class="section-title">關於我</h2>
+          </div>
+          <p class="about-quote">
+            <span>最好的維運，</span>
+            <span>是<em>沒有人發現</em>它的存在。</span>
+          </p>
+        </div>
+        <div class="about-body">
+          <p>
+            我是謙，在宜蘭讀資訊工程，也在公司當 MIS
+            工程師，平常負責讓系統、網路和資安都乖乖的，然後在大家喊「網路又斷了」的時候出現。比起把功能做出來，我更在意它能不能穩定地跑很久。
+          </p>
+          <p>
+            課餘時間，我運營自己的自治系統 AS215934，把 BGP
+            從課本搬到真實網路上玩。也喜歡研究系統會從哪裡壞掉，曾在 HITCON
+            ZeroDay
+            通報存取控制漏洞，並拿下資訊應用服務創新競賽資安應用組第一名。
+          </p>
+          <p>
+            在 SITCON 從場務一路玩到 2026
+            年會總召。我相信技術社群能讓學生走得更遠，也想把當初接住我的那份熱情傳下去。
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Experience -->
     <section id="experience" class="section" aria-labelledby="experience-title">
       <div class="container">
@@ -975,6 +1007,59 @@ onUnmounted(() => {
   font-weight: var(--font-weight-bold);
   color: var(--color-text);
   line-height: var(--line-height-tight);
+}
+
+/* ── About ──────────────────────────────────── */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--spacing-3xl);
+  align-items: end;
+}
+
+.about-lead .section-head {
+  margin-bottom: var(--spacing-xl);
+}
+
+.about-quote {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.45;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.about-quote span {
+  display: block;
+}
+
+.about-quote em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-left: var(--spacing-xl);
+  border-left: 1px solid var(--color-border);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+
+  .about-body {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 /* ── Projects ───────────────────────────────── */

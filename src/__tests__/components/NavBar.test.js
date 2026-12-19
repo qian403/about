@@ -18,7 +18,7 @@ const mockScrollTo = vi.fn()
 const mockScrollIntoView = vi.fn()
 
 // Navigation link IDs
-const navLinkIds = ['experience', 'projects', 'skills', 'contact']
+const navLinkIds = ['about', 'experience', 'projects', 'skills', 'contact']
 
 // Generate valid nav link ID
 const navLinkIdArb = fc.constantFrom(...navLinkIds)

@@ -94,7 +94,7 @@ describe('Property 8: 互動元素最小尺寸', () => {
 
     it('Property 8: All nav links exist with correct class', () => {
       const navLinks = wrapper.findAll('.nav-link')
-      expect(navLinks.length).toBe(4) // projects, skills, experience, contact
+      expect(navLinks.length).toBe(5) // about, projects, skills, experience, contact
     })
 
     it('Property 8: Nav toggle button exists with correct class', () => {
